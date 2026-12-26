@@ -1,0 +1,87 @@
+{
+  "_说明": "浏览器模式（Playwright DOM 定位）示例。start_url 可写相对本地 HTML 路径，会自动解析为 file:// URL；也可写 https:// 网址。需先 pip install playwright，本机 Edge/Chrome 可用 channel 启动，无需下载浏览器。",
+  "name": "browser-demo",
+  "mode": "browser",
+  "software": "教学演示应用",
+  "version": "1.0",
+  "os": "Windows 11",
+  "title": "网页应用操作教学演示",
+  "subtitle": "浏览器自动化采集 · 面向新手的分步教程",
+  "goal": "提交数据整理任务并看到真实结果",
+  "output": "网页应用操作教学演示.pptx",
+
+  "screen": [1440, 900],
+  "browser": {
+    "channel": "msedge",
+    "start_url": "demo_page.html",
+    "viewport": [1440, 900],
+    "headless": false,
+    "settle": 600,
+    "timeout": 10000
+  },
+  "locators": {
+    "input": {"selector": "#q"},
+    "submit": {"selector": "#go"},
+    "spinner": {"selector": "#spin"},
+    "output": {"selector": "#out"}
+  },
+  "completion": {
+    "type": "selector_gone",
+    "selector": "#spin",
+    "min_wait": 0.5,
+    "max_wait": 30,
+    "poll": 0.5,
+    "stable_checks": 2
+  },
+  "values": {
+    "DATASET": "2026 年田间监测台账"
+  },
+
+  "steps": [
+    {
+      "scene": "场景一",
+      "title": "场景一：定位输入框",
+      "action": "点击页面中的「输入要整理的数据集名称」输入框，准备填写内容。",
+      "before_note": "演示应用首页，输入框为空",
+      "after_note": "输入框获得焦点，可开始输入",
+      "tip": "浏览器模式按 DOM 选择器定位，不受窗口缩放与像素偏移影响。",
+      "ops": [
+        {"do": "click", "at": "input", "wait": 0.4}
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：填写数据集名称",
+      "action": "在输入框中填入：{DATASET}",
+      "before_note": "输入框已聚焦且为空",
+      "after_note": "输入框显示完整的数据集名称",
+      "tip": "填写真实名称便于后续结果核对。",
+      "ops": [
+        {"do": "type", "text": "{DATASET}", "at": "input", "clear": true, "wait": 0.4}
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：提交并查看整理结果",
+      "action": "点击「开始整理」，等待处理完成后查看记录数、列名与交付文件。",
+      "before_note": "数据集名称已填写，等待提交",
+      "after_note": "结果区显示整理完成、记录数、列名与生成文件",
+      "tip": "完成判据为「处理中提示消失」，确保结果页不是执行中画面。",
+      "ops": [
+        {"do": "click", "at": "submit", "wait": 0.5},
+        {"do": "wait_result"}
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto",
+      "result": {
+        "summary": "完成数据集整理，输出记录数、列名与清洗结果文件清单。",
+        "outputs": ["清洗结果.xlsx", "异常记录清单.xlsx"],
+        "checks": ["记录数为 24 条", "列名与原始台账一致"]
+      }
+    }
+  ]
+}

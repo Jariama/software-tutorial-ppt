@@ -1,0 +1,90 @@
+{
+  "_说明": "复制本文件到工作目录后填写；删除 _说明 字段。mode 为 desktop 时用 window/coords/anchors（Win32 像素坐标），mode 为 browser 时用 browser/locators/completion（Playwright DOM 选择器）。所有文本字段可用 {占位符}，由 values 与自动注入的 SOFTWARE/VERSION/OS/GOAL/DEMO_DIR 统一填充，结果页文案同样参与填充。完整字段说明见 references/target-schema.md。",
+  "name": "example-app",
+  "mode": "desktop",
+  "software": "示例软件",
+  "version": "1.0",
+  "os": "Windows 11",
+  "title": "示例软件实用功能教程",
+  "subtitle": "面向新手的分步操作教学",
+  "goal": "完成一次数据整理任务并保存结果文件",
+  "output": "示例软件实用功能教程.pptx",
+
+  "window": "示例软件",
+  "screen": [2880, 1800],
+
+  "demo_data": {
+    "domain": "generic",
+    "scenario": "excel",
+    "seed": 7,
+    "out": "demo_data"
+  },
+
+  "values": {
+    "PROMPT": "请读取 {DEMO_DIR} 中的演示台账，统计行数与列名并输出简要说明"
+  },
+
+  "coords": {
+    "new_task": [160, 222],
+    "input": [1500, 650],
+    "send": [2408, 808]
+  },
+  "anchors": {
+    "new_task": [0.012, 0.106, 0.072, 0.036],
+    "send": [0.820, 0.424, 0.034, 0.048]
+  },
+  "before_box_size": [0.17, 0.072],
+
+  "completion": {
+    "type": "fixed",
+    "wait": 2.0
+  },
+
+  "steps": [
+    {
+      "scene": "场景一",
+      "title": "场景一：新建任务",
+      "action": "点击侧栏「新建任务」，进入新任务欢迎页。",
+      "before_note": "当前停留在上一任务的对话页",
+      "after_note": "欢迎页出现输入框与快捷模式入口",
+      "tip": "每个场景都从新建任务页开始，避免上下文串场。",
+      "ops": [
+        {"do": "click", "at": "new_task", "wait": 0.8}
+      ],
+      "before_highlight": "new_task",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：输入数据整理指令",
+      "action": "点击输入框并输入：{PROMPT}",
+      "before_note": "欢迎页输入框为空",
+      "after_note": "输入框完整显示指令内容",
+      "tip": "写明数据来源与输出要求，结果才可直接复用。",
+      "ops": [
+        {"do": "click", "at": "input", "wait": 0.3},
+        {"do": "type", "text": "{PROMPT}", "wait": 0.3}
+      ],
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：查看整理结果",
+      "action": "点击发送并等待任务完成，查看统计结果与交付文件。",
+      "before_note": "指令已就绪，等待发送",
+      "after_note": "对话区显示行数、列名与交付文件说明",
+      "tip": "结果页必须等任务真正跑完再截，不要用执行中画面。",
+      "ops": [
+        {"do": "click", "at": "send", "wait": 1.0},
+        {"do": "wait_result"}
+      ],
+      "before_highlight": "send",
+      "after_highlight": "auto",
+      "result": {
+        "summary": "按演示台账完成行数与列名统计，并给出简要说明。",
+        "outputs": ["统计结果说明", "演示台账清洗副本"],
+        "checks": ["列名与原始台账一致", "行数统计可核对"]
+      }
+    }
+  ]
+}

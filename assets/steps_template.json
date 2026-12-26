@@ -1,0 +1,42 @@
+{
+  "_说明": "复制本文件到工作目录后填写；删除本 _说明 字段；所有 before/after/results[].screenshot 必须替换为真实存在的截图路径，并补全到任务结束的全部步骤。双色标注：before 按第一动作锚定，填 before_action_points [[x,y],...] 默认只框首个动作点（或 before_highlight [x,y,w,h] 精确指定）；after 用红色框标出变化结果（after_highlight 留空或 'auto' 自动检测，填 'none' 关闭）。多场景教学在 results 中逐场景填写真实结果截图与交付物，after_step 指向该场景最后一步编号。",
+  "title": "软件名称 版本：任务名称",
+  "subtitle": "面向新手的逐步操作指南",
+  "software": "软件名称 版本 / 操作系统",
+  "goal": "填写本次任务结束的判定标志，例如：文件已保存且结果界面显示正确",
+  "output": "software_tutorial.pptx",
+  "steps": [
+    {
+      "id": 1,
+      "title": "第一步动作标题",
+      "action": "动词开头写清进行了什么操作，以及点击或输入的目标位置。",
+      "before": "screenshots/step01_before.png",
+      "after": "screenshots/step01_after.png",
+      "before_note": "操作前的起始状态是什么",
+      "after_note": "完成后你应该看到什么变化",
+      "tip": "可选：易错点或补充提示，不需要可删除本字段",
+      "before_action_points": [[0.1, 0.14]],
+      "after_highlight": [0.6, 0.2, 0.3, 0.2],
+      "highlight_label": "变化结果"
+    },
+    {
+      "id": 2,
+      "title": "最后一步：保存并确认结果",
+      "action": "写清保存或确认动作，确保覆盖到任务结束。",
+      "before": "screenshots/step02_before.png",
+      "after": "screenshots/step02_after.png",
+      "before_note": "操作前的状态",
+      "after_note": "完成后你应该看到任务完成的结果"
+    }
+  ],
+  "results": [
+    {
+      "scene": "场景名称（不需要场景结果页时删除整个 results 数组）",
+      "after_step": 2,
+      "screenshot": "screenshots/result_scene01.png",
+      "summary": "一句话说明本场景的真实产出",
+      "outputs": ["交付物 1", "交付物 2"],
+      "checks": ["核对要点 1", "核对要点 2"]
+    }
+  ]
+}

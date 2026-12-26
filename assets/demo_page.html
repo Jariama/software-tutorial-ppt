@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>教学演示应用</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
+  header { background: #2563eb; color: #fff; padding: 18px 32px; font-size: 20px; }
+  main { max-width: 860px; margin: 36px auto; background: #fff; border: 1px solid #e5e7eb;
+         border-radius: 12px; padding: 28px 32px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p.hint { color: #6b7280; font-size: 14px; margin: 0 0 24px; }
+  label { display: block; font-size: 14px; margin-bottom: 8px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px;
+          border: 1px solid #cbd5e1; border-radius: 8px; }
+  button { margin-top: 18px; padding: 11px 28px; font-size: 15px; color: #fff;
+           background: #111827; border: 0; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #374151; }
+  #spin { display: none; margin-top: 22px; padding: 12px 16px; border-radius: 8px;
+          background: #e0f2fe; color: #0369a1; font-size: 14px; }
+  #out { display: none; margin-top: 22px; padding: 18px 20px; border-radius: 8px;
+         background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 15px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header>教学演示应用 · 数据整理</header>
+<main>
+  <h1>数据整理工作台</h1>
+  <p class="hint">这是一个用于验证「浏览器自动化采集」能力的本地演示页面，不含任何真实数据。</p>
+  <label for="q">输入要整理的数据集名称</label>
+  <input id="q" placeholder="例如：2026 年田间监测台账">
+  <button id="go">开始整理</button>
+  <div id="spin">正在整理数据，请稍候…</div>
+  <div id="out"></div>
+</main>
+<script>
+  document.getElementById('go').addEventListener('click', function () {
+    var value = document.getElementById('q').value || '演示台账';
+    var spin = document.getElementById('spin');
+    var out = document.getElementById('out');
+    out.style.display = 'none';
+    spin.style.display = 'block';
+    setTimeout(function () {
+      spin.style.display = 'none';
+      out.innerHTML = '<strong>整理完成</strong><br>数据集：' + value +
+        '<br>记录数：24 条<br>列名：编号、日期、地块、数值、备注' +
+        '<br>已生成：清洗结果.xlsx、异常记录清单.xlsx';
+      out.style.display = 'block';
+    }, 1800);
+  });
+</script>
+</body>
+</html>

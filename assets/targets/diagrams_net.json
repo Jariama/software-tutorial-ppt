@@ -1,0 +1,391 @@
+{
+  "_说明": "网页模式实战示例：用 app.diagrams.net 画 5 节点流程图并导出 PNG。需 pip install playwright；headless 可按需切换。Alt+单击插入并连接、first 去重定位器、ready_selector 就绪判定、download_dir 捕获导出文件，用法见 references/workflow.md §3.2。",
+  "name": "diagrams-net-flowchart",
+  "mode": "browser",
+  "software": "draw.io（app.diagrams.net）",
+  "version": "在线版",
+  "os": "Windows 11 · Microsoft Edge",
+  "title": "draw.io 流程图制作教程",
+  "subtitle": "从空白画布到导出 PNG · 面向新手的分步教学",
+  "goal": "用 draw.io 画出 5 节点实验数据处理流程图，并导出为 PNG 图片",
+  "output": "draw.io流程图制作教程.pptx",
+  "screen": [
+    1600,
+    1100
+  ],
+  "browser": {
+    "channel": "msedge",
+    "start_url": "https://app.diagrams.net/?src=about",
+    "viewport": [
+      1600,
+      1100
+    ],
+    "headless": true,
+    "ready_selector": "a.geItem[data-sidebar-item=\"1\"]",
+    "ready_timeout": 120000,
+    "settle": 1500,
+    "timeout": 15000,
+    "download_dir": "downloads"
+  },
+  "locators": {
+    "shape_start": {
+      "selector": "a.geItem[data-sidebar-item=\"1\"][aria-label=\"Rounded Rectangle\"]",
+      "first": true
+    },
+    "shape_process": {
+      "selector": "a.geItem[data-sidebar-item=\"1\"][aria-label=\"Process\"]",
+      "first": true
+    },
+    "shape_decision": {
+      "selector": "a.geItem[data-sidebar-item=\"1\"][aria-label=\"Diamond\"]",
+      "first": true
+    },
+    "save_as": {
+      "selector": "div[data-action=\"saveAs\"]"
+    },
+    "filename": {
+      "selector": "input[title=\"文件名\"]"
+    },
+    "format_png": {
+      "selector": "button[title=\"可编辑位图文件\"]"
+    },
+    "place_download": {
+      "selector": "button.geSmPlaceTile[title=\"下载\"]"
+    },
+    "export_btn": {
+      "selector": ".geDialog button.gePrimaryBtn"
+    }
+  },
+  "completion": {
+    "type": "fixed",
+    "wait": 1.0
+  },
+  "values": {
+    "FLOW_NAME": "实验数据处理流程"
+  },
+  "steps": [
+    {
+      "scene": "场景一",
+      "title": "场景一：插入「开始」节点",
+      "action": "在左侧「形状」面板的「通用」分类中点击「圆角矩形（Rounded Rectangle）」，画布中央会出现一个选中的形状；直接键入「开始」给它命名，再按 Esc 结束编辑。",
+      "before_note": "draw.io 已打开，画布为空白网格，左侧是形状面板，右侧是页面属性",
+      "after_note": "画布中央出现写有「开始」的圆角矩形，形状面板的「最近」分类也记录了它",
+      "tip": "单击形状面板中的图形就会插入画布；形状处于选中状态时直接打字即可填写文字。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "shape_start",
+          "wait": 0.6
+        },
+        {
+          "do": "type",
+          "text": "开始",
+          "wait": 0.5
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "wait",
+          "seconds": 0.4
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.38,
+        0.1,
+        0.11
+      ]
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：插入并连接「采集数据」节点",
+      "action": "按住 Alt 点击左侧形状面板的「过程（Process）」图形，draw.io 会在当前节点下方插入新节点并自动画好连接箭头；再键入「采集数据」并按 Esc。",
+      "before_note": "「开始」节点已在画布上，等待添加后续步骤",
+      "after_note": "「开始」下方出现「采集数据」矩形，两节点之间有一条向下的自动连接箭头",
+      "tip": "Alt + 单击 = 插入并连接，这是不用手动拖线快速搭出流程链的关键技巧。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "shape_process",
+          "modifiers": [
+            "Alt"
+          ],
+          "wait": 0.7
+        },
+        {
+          "do": "type",
+          "text": "采集数据",
+          "wait": 0.5
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "wait",
+          "seconds": 0.4
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.49,
+        0.1,
+        0.24
+      ]
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：插入判断节点「达标？」",
+      "action": "按住 Alt 点击「菱形（Diamond）」图形，插入流程图的判断分支节点并自动连接；键入「达标？」后按 Esc。",
+      "before_note": "已有「开始」和「采集数据」两个节点及一条连接箭头",
+      "after_note": "链条下方出现菱形判断节点「达标？」，并自动补上第三条连接箭头",
+      "tip": "菱形在流程图里表示判断 / 分叉；文字尽量短，避免在小菱形里换行。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "shape_decision",
+          "modifiers": [
+            "Alt"
+          ],
+          "wait": 0.7
+        },
+        {
+          "do": "type",
+          "text": "达标？",
+          "wait": 0.5
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "wait",
+          "seconds": 0.4
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.49,
+        0.1,
+        0.36
+      ]
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：插入「生成报告」节点",
+      "action": "再次按住 Alt 点击「过程（Process）」图形，接在判断节点之后插入处理步骤；键入「生成报告」并按 Esc。",
+      "before_note": "流程图已有开始、处理、判断三个节点",
+      "after_note": "下方新增「生成报告」矩形，连接链条继续向下延伸",
+      "tip": "重复「Alt + 单击」就能持续往下接节点，画布会自动滚动保持新节点可见。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "shape_process",
+          "modifiers": [
+            "Alt"
+          ],
+          "wait": 0.7
+        },
+        {
+          "do": "type",
+          "text": "生成报告",
+          "wait": 0.5
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "wait",
+          "seconds": 0.4
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.45,
+        0.1,
+        0.54
+      ]
+    },
+    {
+      "scene": "场景一",
+      "title": "场景一：收尾「结束」节点，完成流程图",
+      "action": "按住 Alt 点击「圆角矩形」插入终点节点，键入「结束」后按两次 Esc：一次结束文字编辑，一次取消选中，得到干净的流程图画面。",
+      "before_note": "已有四个节点，还缺流程终点",
+      "after_note": "完整的五节点流程图呈现：开始 → 采集数据 → 达标？ → 生成报告 → 结束，节点之间由箭头依次连接",
+      "tip": "按 Esc 取消选中，可隐藏蓝色控制点和小工具条，方便检查整体效果。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "shape_start",
+          "modifiers": [
+            "Alt"
+          ],
+          "wait": 0.7
+        },
+        {
+          "do": "type",
+          "text": "结束",
+          "wait": 0.5
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "hotkey",
+          "keys": "Escape"
+        },
+        {
+          "do": "wait",
+          "seconds": 0.5
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.28,
+        0.1,
+        0.72
+      ],
+      "result": {
+        "summary": "用 5 个节点和 4 条自动连接箭头画出了「{FLOW_NAME}」：开始 → 采集数据 → 达标？ → 生成报告 → 结束。",
+        "outputs": [
+          "五节点流程图：开始 / 采集数据 / 达标？ / 生成报告 / 结束",
+          "4 条由 Alt + 单击自动生成的连接箭头"
+        ],
+        "checks": [
+          "节点按自上而下顺序排列",
+          "每个节点都有文字标签",
+          "相邻节点之间都有箭头"
+        ],
+        "after_highlight": [
+          0.43,
+          0.28,
+          0.1,
+          0.72
+        ],
+        "highlight_label": "完整流程图",
+        "footer": "以上为本次场景的真实执行结果；流程图可继续编辑、复制或导出。"
+      }
+    },
+    {
+      "scene": "场景二",
+      "title": "场景二：打开「另存为」对话框",
+      "action": "点击顶部标题下方的「未保存 · 保存」状态文字，打开「另存为」对话框，准备设置文件名、格式与保存位置。",
+      "before_note": "流程图已完成，顶部显示「未保存 · 保存」",
+      "after_note": "中央弹出「另存为」对话框，含文件名、格式（.drawio / .png / .svg / .html）和位置选项",
+      "tip": "也可以按 Ctrl + S；顶部状态文字是最直观的入口。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "save_as",
+          "wait": 1.0
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景二",
+      "title": "场景二：填写导出文件名",
+      "action": "在「文件名」输入框中填入「{FLOW_NAME}.png」，替换掉默认的「未命名绘图.drawio」。",
+      "before_note": "另存为对话框已打开，文件名是默认的「未命名绘图.drawio」",
+      "after_note": "文件名框显示「{FLOW_NAME}.png」",
+      "tip": "文件名写清楚用途，导出后不用再改名。",
+      "ops": [
+        {
+          "do": "type",
+          "text": "{FLOW_NAME}.png",
+          "at": "filename",
+          "clear": true,
+          "wait": 0.5
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景二",
+      "title": "场景二：选择 PNG 图片格式",
+      "action": "在「格式」一行点击「.png」，把导出格式从可编辑的 .drawio 切换为可编辑位图文件。",
+      "before_note": "格式为默认的 .drawio，位置为 OneDrive",
+      "after_note": "「.png」被选中，文件名后缀与格式保持一致",
+      "tip": "PNG 适合直接贴进文档或汇报；.drawio 适合以后回来继续改。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "format_png",
+          "wait": 0.5
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景二",
+      "title": "场景二：选择保存到「下载」",
+      "action": "在「位置」区域点击「下载」磁贴，把保存位置从云端 OneDrive 改为浏览器下载。",
+      "before_note": "位置默认选中 OneDrive（我的文件）",
+      "after_note": "「下载」磁贴变为选中状态，右下角主按钮文字从「保存」变为「下载」",
+      "tip": "不想登录云盘时，选「下载」即可把文件存到本机。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "place_download",
+          "wait": 0.5
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": "auto"
+    },
+    {
+      "scene": "场景二",
+      "title": "场景二：导出 PNG，查看最终成果",
+      "action": "点击对话框右下角蓝色「下载」按钮完成导出；对话框关闭后回到画布，浏览器把「{FLOW_NAME}.png」保存到本机下载目录。",
+      "before_note": "文件名、格式、位置均已设置好，等待导出",
+      "after_note": "对话框关闭，画布上是最终流程图，同时得到真实导出的 PNG 图片文件",
+      "tip": "导出后到浏览器下载目录查看图片，可直接插入报告或 PPT。",
+      "ops": [
+        {
+          "do": "click",
+          "at": "export_btn",
+          "wait": 3.0
+        }
+      ],
+      "before_highlight": "auto",
+      "after_highlight": [
+        0.43,
+        0.28,
+        0.1,
+        0.72
+      ],
+      "result": {
+        "summary": "流程图已导出为 PNG 图片「{FLOW_NAME}.png」，保存在教程输出目录的 downloads/ 下，可直接用于文档与汇报。",
+        "outputs": [
+          "{FLOW_NAME}.png（浏览器真实下载的位图文件）",
+          "画布上可继续编辑的五节点流程图"
+        ],
+        "checks": [
+          "导出格式与文件名后缀均为 .png",
+          "下载目录中存在真实 PNG 文件",
+          "画布流程图保持完整"
+        ],
+        "after_highlight": [
+          0.43,
+          0.28,
+          0.1,
+          0.72
+        ],
+        "highlight_label": "最终成果",
+        "footer": "以上为本次场景的真实执行结果；导出的 PNG 与画布流程图均可继续使用。"
+      }
+    }
+  ]
+}

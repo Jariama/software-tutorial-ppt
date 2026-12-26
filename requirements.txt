@@ -1,0 +1,8 @@
+# Core: screenshot handling, before/after difference detection, PPTX generation
+python-pptx>=0.6.23
+Pillow>=10.0
+
+# Optional: browser / web-app capture mode (Playwright).
+# Uses the locally installed Edge or Chrome via `channel`; no browser download needed.
+# Comment out this line if you only use the Windows desktop mode.
+playwright>=1.40
