@@ -2,13 +2,13 @@
 
 > 面向零基础读者的「软件操作教学 PPT」生成器：每个动作前后各一张真实截图，黄色框标出本步要点的位置，红色框标出操作后的变化，每个场景再补一张真实结果页，最后输出可在 PowerPoint 里二次编辑的 `.pptx` 课件。
 >
-
+> An [Agent Skills](https://agentskills.io/specification)-compatible skill (and a set of standalone Python scripts) that turns a real software session into a step-by-step tutorial deck with before/after screenshots, editable highlight shapes, and verified scenario results. Works with WorkBuddy, Claude Code, ChatGPT/Codex, Cursor, GitHub Copilot, VS Code and other compatible agents.
 
 ## 它解决什么问题
 
 做软件教程最费力的不是写文字，而是**把每一步操作讲明白**：在哪点、点完变成什么样、做完之后拿到什么结果。这个 skill 把这些变成一条可复用的流水线：
 
-1. **实时采集**：由 WorkBuddy 边操作软件边自动截图，用户不参与截图过程、不提供任何截图。
+1. **实时采集**：由Agent边操作软件边自动截图，用户不参与截图过程、不提供任何截图。
 2. **一步一页**：每个可观察动作独占一页，包含操作前 / 操作后两张真实截图和明确的动作说明。
 3. **前黄后红**：`before` 图用黄色粗框标出**本步第一个动作**的目标控件；`after` 图用红色框标出发生变化的位置。两种框都是 **PowerPoint 原生形状**，不是烧进图片的像素，可以直接在 PowerPoint 里拖动改框。
 4. **场景结果页**：每个业务场景结束后插入一页真实结果截图 + 交付物与核对要点，不让教程停在「已提交 / 准备中」。
@@ -19,7 +19,7 @@
 
 ```
 software-tutorial-ppt/
-├── SKILL.md                     # skill 入口：硬性规则 + 完整工作流（WorkBuddy 读取此文件）
+├── SKILL.md                     # skill 入口：硬性规则 + 完整工作流（Agent Skills 读取此文件）
 ├── README.md                    # 本文件
 ├── LICENSE                      # MIT
 ├── requirements.txt             # 最小依赖
@@ -52,16 +52,29 @@ software-tutorial-ppt/
 
 ## 安装
 
-### 作为 WorkBuddy skill（推荐）
+### 作为 Agent skill（推荐）
 
-仓库根目录本身就是一个合法的 skill 目录，克隆到用户级 skills 目录即可：
+仓库根目录本身就是一个合法的 skill 目录（符合 [Agent Skills 规范](https://agentskills.io/specification)：`name` 与目录名一致、只依赖 `name` + `description` 两个必需字段、`SKILL.md` 正文 <500 行），克隆到对应产品的用户级 skills 目录即可：
+
+| 产品 | 用户级 / 项目目录 | 调用方式 |
+| --- | --- | --- |
+| WorkBuddy | `~/.workbuddy/skills/software-tutorial-ppt` | `@skill:software-tutorial-ppt` |
+| Claude Code / Claude | `~/.claude/skills/`、`.claude/skills/` | `/software-tutorial-ppt` |
+| ChatGPT / Codex | `~/.agents/skills/`、`<repo>/.agents/skills/` | `$software-tutorial-ppt`、`/skills` |
+| Cursor | `~/.cursor/skills/`、`~/.agents/skills/` | `/` 或 `@` 选技能 |
+| GitHub Copilot / VS Code | `~/.copilot/skills/`、`~/.agents/skills/`、`.github/skills/` | `gh skill` |
+| Gemini CLI / Kiro / Windsurf 等 | `~/.gemini/skills/`、`~/.kiro/skills/`、`.windsurf/skills/` | 各自语法 |
+
+以 WorkBuddy 为例：
 
 ```bash
-git clone https://github.com/Jariama/software-tutorial-ppt.git \
+git clone https://github.com/<your-name>/software-tutorial-ppt.git \
   ~/.workbuddy/skills/software-tutorial-ppt
 ```
 
-Windows 上对应 `%USERPROFILE%\.workbuddy\skills\software-tutorial-ppt`。之后在 WorkBuddy 会话里用 `@skill:software-tutorial-ppt` 或直接说出需求（例如「做一个面向小白的软件教学 PPT，每一步都要有截图」）即可触发。
+Windows 上对应 `%USERPROFILE%\.workbuddy\skills\software-tutorial-ppt`。`.agents/skills/` 正成为跨厂商公共位置，但各产品的发现目录并不统一，以各自官方文档为准。装入后直接说出需求（例如「做一个面向小白的软件教学 PPT，每一步都要有截图」）即可由 `description` 自动触发；`@skill:` 是 WorkBuddy 特有语法。
+
+**不实现该规范的产品**（自研 agent、只支持规则文件的框架）：把 `SKILL.md` 正文连同需要的 `references/*.md` 放进 system prompt 或 `AGENTS.md`，或用 `npx openskills` / `npx skills` 这类加载器转换；代价是失去按需加载与自动触发。
 
 ### 作为独立脚本使用
 
@@ -85,13 +98,16 @@ python -m pip install -r requirements.txt
 
 ### 路径 A：在 WorkBuddy 会话里
 
+### 路径 A：在兼容 Agent Skills 的宿主里
+
+WorkBuddy 用 `@skill:software-tutorial-ppt`，Claude Code 用 `/software-tutorial-ppt`，Codex 用 `$software-tutorial-ppt`，Cursor 用 `/` 或 `@` 选技能：
+
 ```
 @skill:software-tutorial-ppt 用这个 skill 做一个 PPT，
 我需要用 https://app.diagrams.net/?src=about 生成一个流程图
 ```
 
-Skill 会自动判断目标类型、生成演示数据（如需要）、逐步实时采集与截图、校验、生成 PPT。
-
+任何宿主都走同一套流程：判断目标类型 → 生成演示数据（如需要）→ 逐步实时采集与截图 → 校验 → 生成 PPT。
 ### 路径 B：配置驱动，适配新软件 / 新网页
 
 复制 `assets/target_template.json`，填好目标信息后用一条命令跑完全流程：
@@ -180,7 +196,7 @@ python scripts/build_tutorial_ppt.py steps.json --raster-annotation
 - 目标软件本身若有额度限制、登录态或网络依赖，可能影响采集；skill 要求如实标注降级情况，不伪装成正常完成画面。
 
 ## 致谢
-
+- [Agent Skills 规范](https://agentskills.io/specification)（现由 Linux Foundation 旗下 AAIF 托管）：SKILL.md 格式与渐进式披露约定。
 - [anthropics/skills](https://github.com/anthropics/skills) 的 `skill-creator`：skill 结构与初始化 / 校验约定。
 - 开源标注实践（如 `screen-manual`）中用 **PowerPoint 原生形状**做标注、便于二次编辑的思路。
 - [python-pptx](https://github.com/scanny/python-pptx)、[Pillow](https://python-pillow.org/)、[Playwright](https://playwright.dev/)、[draw.io](https://github.com/jgraph/drawio)。
