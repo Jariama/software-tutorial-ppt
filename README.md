@@ -2,15 +2,7 @@
 
 > 面向零基础读者的「软件操作教学 PPT」生成器：每个动作前后各一张真实截图，黄色框标出本步要点的位置，红色框标出操作后的变化，每个场景再补一张真实结果页，最后输出可在 PowerPoint 里二次编辑的 `.pptx` 课件。
 >
-> A WorkBuddy skill (and a set of standalone Python scripts) that turns a real software session into a step-by-step tutorial deck with before/after screenshots, editable highlight shapes, and verified scenario results.
 
-![示例：操作前黄框](examples/showcase/02-before-yellow-box.png) ![示例：操作后红框](examples/showcase/02-after-red-box.png)
-
-图中示例来自 [draw.io 流程图教学](examples/drawio-flowchart-tutorial.pptx)，最终导出的成果：
-
-![示例成果](examples/showcase/flowchart-result.png)
-
----
 
 ## 它解决什么问题
 
